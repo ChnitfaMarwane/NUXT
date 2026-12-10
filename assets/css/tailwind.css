@@ -3,15 +3,24 @@
 @tailwind utilities;
 
 body {
-  @apply bg-gray-50 text-gray-800 antialiased;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  @apply bg-white text-neutral-900 antialiased selection:bg-black selection:text-white;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 @layer components {
   .btn {
-    @apply inline-block bg-[#12b488] hover:bg-[#0f9d76] text-white px-4 py-2 rounded-md text-sm font-medium transition-colors;
+    @apply inline-block bg-black text-white px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-medium border border-black hover:bg-white hover:text-black transition-colors duration-200;
+  }
+
+  .btn-outline {
+    @apply inline-block bg-white text-black px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-medium border border-black hover:bg-black hover:text-white transition-colors duration-200;
   }
 
   .card {
-    @apply p-4 rounded-lg bg-white border border-gray-200 shadow-sm h-full;
+    @apply bg-white h-full;
   }
 }

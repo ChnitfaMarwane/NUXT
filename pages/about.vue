@@ -1,15 +1,17 @@
 <template>
-  <div class="bg-white border border-gray-200 rounded-lg p-8 sm:p-10 max-w-3xl">
-    <p class="text-xs font-semibold uppercase tracking-wider text-[#12b488] mb-2">
+  <div class="max-w-2xl py-6">
+    <p class="text-[11px] uppercase tracking-[0.28em] text-neutral-400 mb-4">
       About
     </p>
-    <h1 class="text-3xl font-bold text-gray-900 mb-4">About Nuxt Store</h1>
-    <p class="text-gray-600 leading-relaxed mb-4">
-      This application is built with Nuxt 3 and Tailwind CSS as part of the Specialized Platform Development course.
+    <h1 class="font-editorial text-4xl sm:text-5xl text-black leading-tight mb-6">
+      Minimalist storefront built with Nuxt 3.
+    </h1>
+    <p class="text-sm sm:text-base text-neutral-600 font-light leading-7 mb-5">
+      This project was created as part of the Specialized Platform Development course using Nuxt 3 and Tailwind CSS.
     </p>
-    <p class="text-gray-600 leading-relaxed mb-6">
-      It demonstrates file-based routing, dynamic routes, custom layouts, auto-imported Vue components, custom error handling, and API data fetching from Fake Store API.
+    <p class="text-sm sm:text-base text-neutral-600 font-light leading-7 mb-10">
+      It showcases file-based routing, dynamic product routes, reusable layouts, auto-imported Vue components, custom error handling, and live product data from Fake Store API.
     </p>
-    <NuxtLink to="/products" class="btn">View Products</NuxtLink>
+    <NuxtLink to="/products" class="btn">Explore Collection</NuxtLink>
   </div>
 </template>

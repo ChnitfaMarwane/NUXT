@@ -4,9 +4,17 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss'],
   app: {
     head: {
-      title: 'Nuxt Store',
+      title: 'NUXT STORE',
       meta: [
-        { name: 'description', content: 'Nuxt 3 Fake Store application' }
+        { name: 'description', content: 'Minimalist Nuxt 3 catalog' }
+      ],
+      link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap'
+        }
       ]
     }
   }

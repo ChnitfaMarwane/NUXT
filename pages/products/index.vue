@@ -1,30 +1,33 @@
 <template>
-  <div class="space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <div class="space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-neutral-200 pb-6">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900">Products</h1>
-        <p v-if="products" class="text-sm text-gray-500 mt-1">
-          Showing {{ filteredProducts.length }} of {{ products.length }} items
-        </p>
+        <p class="text-[10px] uppercase tracking-[0.22em] text-neutral-400 mb-1">Catalog</p>
+        <h1 class="font-editorial text-4xl text-black">All Products</h1>
       </div>
 
-      <input
-        v-model="search"
-        type="text"
-        placeholder="Search products..."
-        class="w-full sm:w-64 px-3 py-2 text-sm bg-white border border-gray-300 rounded-md focus:outline-none focus:border-[#12b488]"
-      />
+      <div class="flex items-center gap-6">
+        <span v-if="products" class="text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+          {{ filteredProducts.length }} Items
+        </span>
+        <input
+          v-model="search"
+          type="text"
+          placeholder="SEARCH"
+          class="w-full md:w-56 pb-1.5 text-xs tracking-[0.12em] bg-transparent border-b border-neutral-300 placeholder:text-neutral-400 focus:outline-none focus:border-black transition-colors"
+        />
+      </div>
     </div>
 
-    <div v-if="categories.length" class="flex flex-wrap gap-2">
+    <div v-if="categories.length" class="flex flex-wrap gap-6 text-[11px] uppercase tracking-[0.18em]">
       <button
         type="button"
         @click="selectedCategory = 'all'"
         :class="[
-          'px-3 py-1.5 rounded-md text-xs font-medium capitalize transition-colors border',
+          'pb-1 transition-colors',
           selectedCategory === 'all'
-            ? 'bg-[#12b488] text-white border-[#12b488]'
-            : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300'
+            ? 'text-black border-b border-black font-medium'
+            : 'text-neutral-400 hover:text-black'
         ]"
       >
         All
@@ -35,40 +38,39 @@
         type="button"
         @click="selectedCategory = cat"
         :class="[
-          'px-3 py-1.5 rounded-md text-xs font-medium capitalize transition-colors border',
+          'pb-1 transition-colors',
           selectedCategory === cat
-            ? 'bg-[#12b488] text-white border-[#12b488]'
-            : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300'
+            ? 'text-black border-b border-black font-medium'
+            : 'text-neutral-400 hover:text-black'
         ]"
       >
         {{ cat }}
       </button>
     </div>
 
-    <div v-if="error" class="card text-center py-10">
-      <p class="text-gray-700 font-medium mb-2">Unable to load products right now.</p>
-      <p class="text-sm text-gray-500 mb-4">Fake Store API may be slow or temporarily unavailable.</p>
+    <div v-if="error" class="border border-neutral-200 text-center py-16 px-6">
+      <p class="text-xs uppercase tracking-[0.2em] text-neutral-900 mb-2">Unable to load catalog</p>
+      <p class="text-sm text-neutral-500 font-light mb-6">Fake Store API did not respond in time.</p>
       <button type="button" class="btn" @click="refresh">Try again</button>
     </div>
 
-    <div v-else-if="!products" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-      <div v-for="n in 8" :key="n" class="card animate-pulse">
-        <div class="h-44 bg-gray-100 rounded mb-4"></div>
-        <div class="h-3 bg-gray-100 rounded w-1/3 mb-2"></div>
-        <div class="h-4 bg-gray-200 rounded w-5/6 mb-2"></div>
-        <div class="h-4 bg-gray-200 rounded w-1/4 mb-4"></div>
-        <div class="h-9 bg-gray-200 rounded"></div>
+    <div v-else-if="!products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+      <div v-for="n in 8" :key="n" class="animate-pulse">
+        <div class="aspect-[3/4] bg-neutral-100 mb-4"></div>
+        <div class="h-2.5 bg-neutral-100 w-1/3 mb-2"></div>
+        <div class="h-3 bg-neutral-200 w-5/6 mb-4"></div>
+        <div class="h-10 bg-neutral-100"></div>
       </div>
     </div>
 
-    <div v-else-if="filteredProducts.length" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    <div v-else-if="filteredProducts.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
       <div v-for="p in filteredProducts" :key="p.id" class="min-w-0">
         <ProductCard :product="p" />
       </div>
     </div>
 
-    <div v-else class="card text-center py-10">
-      <p class="text-gray-600 text-sm">No products match your search.</p>
+    <div v-else class="border border-neutral-200 text-center py-16">
+      <p class="text-xs uppercase tracking-[0.2em] text-neutral-500">No items match your search</p>
     </div>
   </div>
 </template>
@@ -82,7 +84,7 @@
   const search = ref('')
   const selectedCategory = ref('all')
 
-  const { data: products, status, error, refresh } = useFetch('https://fakestoreapi.com/products', {
+  const { data: products, error, refresh } = useFetch('https://fakestoreapi.com/products', {
     key: 'products',
     server: false,
     lazy: true,

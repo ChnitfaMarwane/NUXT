@@ -1,22 +1,37 @@
 <template>
-  <div class="card flex flex-col justify-between min-w-0 hover:shadow-md transition-shadow">
+  <div class="card group flex flex-col justify-between min-w-0">
     <div class="min-w-0">
-      <div class="h-44 flex items-center justify-center p-4 bg-white rounded-md">
-        <img :src="product.image" :alt="product.title" loading="lazy" decoding="async" class="thumb" />
+      <NuxtLink :to="`/products/${product.id}`" class="block bg-[#f6f6f6] aspect-[3/4] flex items-center justify-center p-8 overflow-hidden">
+        <img
+          :src="product.image"
+          :alt="product.title"
+          loading="lazy"
+          decoding="async"
+          class="thumb transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      </NuxtLink>
+
+      <div class="pt-4 min-w-0">
+        <p class="text-[10px] uppercase tracking-[0.18em] text-neutral-400 truncate">
+          {{ product.category }}
+        </p>
+        <div class="mt-1.5 flex items-baseline justify-between gap-3 min-w-0">
+          <NuxtLink
+            :to="`/products/${product.id}`"
+            class="text-xs uppercase tracking-[0.06em] text-neutral-900 truncate hover:underline"
+            :title="product.title"
+          >
+            {{ product.title }}
+          </NuxtLink>
+          <span class="text-xs font-medium text-neutral-900 shrink-0">
+            ${{ Number(product.price).toFixed(2) }}
+          </span>
+        </div>
       </div>
-      <p class="text-xs uppercase tracking-wide text-gray-400 mt-3 truncate">
-        {{ product.category }}
-      </p>
-      <p class="font-semibold text-gray-800 mt-1 truncate" :title="product.title">
-        {{ product.title }}
-      </p>
-      <p class="text-base font-bold text-gray-900 mt-2">
-        ${{ Number(product.price).toFixed(2) }}
-      </p>
     </div>
 
     <NuxtLink :to="`/products/${product.id}`" class="block mt-4">
-      <span class="btn w-full text-center">View details</span>
+      <span class="btn-outline w-full text-center py-2.5">View details</span>
     </NuxtLink>
   </div>
 </template>
@@ -27,9 +42,9 @@
 
 <style scoped>
   .thumb {
-    max-height: 140px;
+    max-height: 100%;
     max-width: 100%;
     object-fit: contain;
-    margin: 0 auto;
+    mix-blend-mode: multiply;
   }
 </style>
