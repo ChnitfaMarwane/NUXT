@@ -1,8 +1,20 @@
 # Nuxt Store (TP1)
 
-Simple Nuxt 3 + Tailwind CSS product catalog using Fake Store API.
+Application e-commerce développée avec Nuxt 3 et Tailwind CSS utilisant l'API [Fake Store API](https://fakestoreapi.com/).
 
-## Setup
+## Démo en ligne
+
+https://nuxt-mklh.netlify.app/products
+
+## Fonctionnalités
+
+- Routage basé sur les fichiers (`/`, `/about`, `/products`, `/products/:id`)
+- Layouts réutilisables (`default.vue` et `Product.vue`)
+- Composants auto-importés (`ProductCard.vue` et `ProductDetails.vue`)
+- Page d'erreur personnalisée (`error.vue`)
+- Recherche et filtrage par catégorie
+
+## Installation
 
 ```bash
 npm install
