@@ -1,0 +1,13 @@
+# The Nuxt 3 app lives in the TP1 folder.
+[build]
+  base = "TP1"
+  # Install from the lockfile first so the `nuxt` CLI is available even when
+  # the build runs without a separate dependency-install step.
+  command = "npm ci && npm run build"
+  # Nuxt's Netlify preset writes static assets to dist/ (relative to base)
+  # and the server-rendering function to .netlify/functions-internal.
+  publish = "dist"
+
+[build.environment]
+  # Nuxt 3.14 / Vite 5 predate Node 24; pin the Node 22 LTS line it supports.
+  NODE_VERSION = "22"
